@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI: Transformasi Ekosistem Digitalisasi SD</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        fadeIn: 'fadeIn 0.5s ease-in-out',
+                        spin: 'spin 1s linear infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sembunyikan scrollbar untuk tampilan lebih bersih */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-emerald-200">
+
+    <!-- ================= WELCOME SCREEN ================= -->
+    <div id="welcome-screen" class="min-h-screen flex items-center justify-center p-4 md:p-8 bg-gradient-to-br from-emerald-800 via-emerald-600 to-teal-700 animate-fadeIn">
+        <div class="max-w-5xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+            
+            <!-- Kiri: Pesan Motivasi & Profil -->
+            <div class="w-full md:w-5/12 bg-emerald-50 p-8 md:p-12 flex flex-col justify-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mr-16 -mt-16 text-emerald-100 opacity-50">
+                    <i data-lucide="sparkles" class="w-48 h-48"></i>
+                </div>
+                
+                <div class="relative z-10">
+                    <div class="inline-block bg-emerald-200 text-emerald-800 font-bold px-4 py-1.5 rounded-full text-sm mb-6 shadow-sm">
+                        Slogan: Belajar KEREN
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-6 leading-tight">
+                        Transformasi Ekosistem Digitalisasi SD
+                    </h1>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 relative mt-4">
+                        <div class="absolute -top-5 -left-4 bg-emerald-500 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg">
+                            <i data-lucide="message-circle" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-slate-600 italic leading-relaxed mb-6 pt-2 text-sm md:text-base">
+                            "Halo Guru Hebat! Saya Abdul Rahmat. Digitalisasi bukan sekadar memindahkan teks ke layar, tapi tentang menciptakan ekosistem belajar yang interaktif, bermakna, dan berpusat pada siswa. Mari wujudkan pendidikan berkualitas bersama-sama!"
+                        </p>
+                        <div class="flex items-center gap-4 pt-4 border-t border-slate-100">
+                            <img src="https://i.imgur.com/YbvvB0o.jpeg" alt="Abdul Rahmat" class="w-16 h-16 rounded-full object-cover border-2 border-emerald-300 shadow-md">
+                            <div>
+                                <p class="font-bold text-slate-800 text-sm">Abdul Rahmat, S.Pd.</p>
+                                <p class="text-xs text-slate-500">Duta Teknologi Kemendikdasmen 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kanan: Form Input -->
+            <div class="w-full md:w-7/12 p-8 md:p-12 flex flex-col justify-center bg-white">
+                <div class="max-w-md w-full mx-auto">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-2">Selamat Datang!</h2>
+                    <p class="text-slate-500 mb-8">Silakan lengkapi data diri Bapak/Ibu untuk memulai sesi interaktif ini bersama Pak Rahmat.</p>
+
+                    <form id="login-form" class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Nama Lengkap & Gelar</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i data-lucide="user" class="w-5 h-5 text-slate-400"></i>
+                                </div>
+                                <input type="text" id="input-nama" placeholder="Contoh: Budi Santoso, S.Pd." required class="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all bg-slate-50 focus:bg-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Asal Sekolah</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i data-lucide="school" class="w-5 h-5 text-slate-400"></i>
+                                </div>
+                                <input type="text" id="input-sekolah" placeholder="Contoh: SDN 001 Balikpapan" required class="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all bg-slate-50 focus:bg-white">
+                            </div>
+                        </div>
+
+                        <p id="login-error" class="text-red-500 text-sm font-medium animate-pulse hidden">
+                            Mohon lengkapi Nama dan Asal Sekolah.
+                        </p>
+
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 mt-6 shadow-lg shadow-emerald-200 transform hover:-translate-y-0.5">
+                            Mulai Pembelajaran <i data-lucide="play-circle" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                    
+                    <p class="text-center text-xs text-slate-400 mt-8 font-medium">
+                        "Teknologi Bersahabat, Anak SD Hebat!"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+    <div id="dashboard-screen" class="hidden animate-fadeIn pb-12">
+        <!-- Header -->
+        <header class="bg-emerald-700 text-white p-4 md:p-6 shadow-md sticky top-0 z-50">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-tight">Digitalisasi Pembelajaran SD</h1>
+                    <p class="text-emerald-200 text-sm mt-1">Narasumber: Abdul Rahmat, S.Pd.</p>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <!-- User Info -->
+                    <div class="bg-emerald-800 px-4 py-2 md:px-5 md:py-2.5 rounded-xl border border-emerald-600 flex items-center gap-3">
+                        <div class="bg-emerald-500 rounded-full p-1.5 hidden md:block">
+                            <i data-lucide="user" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <div class="text-sm text-left">
+                            <p class="font-bold truncate max-w-[120px] md:max-w-[200px]" id="display-nama">Halo, User</p>
+                            <p class="text-emerald-300 text-xs truncate max-w-[120px] md:max-w-[200px]" id="display-sekolah">Sekolah</p>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Home -->
+                    <button onclick="goHome()" class="bg-emerald-600 hover:bg-emerald-500 px-4 py-2.5 rounded-xl border border-emerald-500 hover:border-emerald-400 flex items-center gap-2 transition-all shadow-sm group" title="Kembali ke Beranda">
+                        <i data-lucide="home" class="w-5 h-5 group-hover:scale-110 transition-transform"></i> 
+                        <span class="hidden sm:inline font-bold text-sm">Beranda</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <main class="max-w-6xl mx-auto p-4 md:p-6 mt-4 grid md:grid-cols-12 gap-6">
+            
+            <!-- Sidebar Navigation -->
+            <div class="md:col-span-3 space-y-2 order-2 md:order-1 flex flex-col">
+                <div class="space-y-2 flex-grow" id="nav-container">
+                    <button onclick="switchTab('tujuan')" id="btn-tujuan" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-200 text-left bg-emerald-600 text-white shadow-lg shadow-emerald-200 transform scale-105">
+                        <i data-lucide="target" class="w-5 h-5 text-emerald-100 nav-icon"></i>
+                        <span class="font-semibold text-sm md:text-base">Tujuan Belajar</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 ml-auto hidden md:block"></i>
+                    </button>
+                    <button onclick="switchTab('materi')" id="btn-materi" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-200 text-left bg-white text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200">
+                        <i data-lucide="book-open" class="w-5 h-5 text-slate-400 nav-icon"></i>
+                        <span class="font-semibold text-sm md:text-base">Rangkuman Materi</span>
+                    </button>
+                    <button onclick="switchTab('aktivitas')" id="btn-aktivitas" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-200 text-left bg-white text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200">
+                        <i data-lucide="users" class="w-5 h-5 text-slate-400 nav-icon"></i>
+                        <span class="font-semibold text-sm md:text-base">Aktivitas Kelas</span>
+                    </button>
+                    <button onclick="switchTab('proyek')" id="btn-proyek" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-200 text-left bg-white text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200">
+                        <i data-lucide="building" class="w-5 h-5 text-slate-400 nav-icon"></i>
+                        <span class="font-semibold text-sm md:text-base">Proyek Sekolah</span>
+                    </button>
+                    <button onclick="switchTab('praktik')" id="btn-praktik" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-200 text-left bg-white text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200">
+                        <i data-lucide="monitor-play" class="w-5 h-5 text-slate-400 nav-icon"></i>
+                        <span class="font-semibold text-sm md:text-base">Praktik Mandiri</span>
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="btn-evaluasi" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-200 text-left bg-white text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200">
+                        <i data-lucide="clipboard-check" class="w-5 h-5 text-slate-400 nav-icon"></i>
+                        <span class="font-semibold text-sm md:text-base">Evaluasi Interaktif</span>
+                    </button>
+                </div>
+
+                <!-- Pesan Pak Rahmat Character Guide -->
+                <div class="mt-12 p-5 bg-emerald-50 rounded-2xl border-2 border-emerald-200 flex flex-col items-center text-center relative shadow-sm">
+                    <img src="https://i.imgur.com/YbvvB0o.jpeg" alt="Pak Rahmat" class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-md absolute -top-8">
+                    <div class="pt-8">
+                        <p class="text-xs text-emerald-800 font-bold mb-1 uppercase tracking-wide">Pesan Pak Rahmat</p>
+                        <p class="text-sm text-emerald-700 italic font-medium leading-snug" id="pesan-sidebar">
+                            "Ayo semangat eksplorasi materinya! Teknologi Bersahabat, Anak SD Hebat!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Content Panel -->
+            <div class="md:col-span-9 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-8 min-h-[600px] order-1 md:order-2">
+                
+                <!-- CONTENT 1: TUJUAN -->
+                <div id="content-tujuan" class="content-section block animate-fadeIn">
+                    <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
+                        <div class="bg-emerald-100 p-3 rounded-lg text-emerald-600"><i data-lucide="target" class="w-7 h-7"></i></div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-800">Tujuan Pembelajaran</h2>
+                    </div>
+                    <p class="text-slate-600 mb-6 text-base md:text-lg leading-relaxed">Setelah mengikuti sesi pelatihan interaktif ini, Bapak/Ibu Guru hebat diharapkan mampu:</p>
+                    <div class="space-y-4">
+                        <div class="flex gap-4 items-start bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <div class="bg-emerald-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold shrink-0 mt-0.5">1</div>
+                            <p class="text-slate-700 text-base">Memahami urgensi dan tantangan digitalisasi pendidikan di Indonesia (PISA, kualitas SDM, Inpres No. 7/2025).</p>
+                        </div>
+                        <div class="flex gap-4 items-start bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <div class="bg-emerald-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold shrink-0 mt-0.5">2</div>
+                            <p class="text-slate-700 text-base">Mengidentifikasi 3 pilar utama ekosistem pembelajaran digital (Technology, Environment, Process).</p>
+                        </div>
+                        <div class="flex gap-4 items-start bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <div class="bg-emerald-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold shrink-0 mt-0.5">3</div>
+                            <p class="text-slate-700 text-base">Mengetahui elemen pendukung ekosistem (Smart Content, Interaction, Evaluation, Physical Surroundings).</p>
+                        </div>
+                        <div class="flex gap-4 items-start bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <div class="bg-emerald-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold shrink-0 mt-0.5">4</div>
+                            <p class="text-slate-700 text-base">Merumuskan aksi nyata yang relevan sesuai peran (Kepala Sekolah, Guru, Tendik, Komite/Orang Tua).</p>
+                        </div>
+                        <div class="flex gap-4 items-start bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <div class="bg-emerald-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold shrink-0 mt-0.5">5</div>
+                            <p class="text-slate-700 text-base">Mampu merancang langkah kecil (Quick Win) implementasi teknologi dalam pembelajaran di kelas.</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-xl flex items-start gap-4">
+                        <i data-lucide="lightbulb" class="w-6 h-6 text-blue-500 shrink-0 mt-1"></i>
+                        <p class="text-blue-900 text-sm md:text-base"><strong>Ingat:</strong> Digitalisasi pembelajaran bukan sekadar menghadirkan perangkat keras, melainkan membangun sebuah <em>ekosistem utuh</em> yang interaktif dan berpusat pada murid.</p>
+                    </div>
+                </div>
+
+                <!-- CONTENT 2: MATERI -->
+                <div id="content-materi" class="content-section hidden animate-fadeIn">
+                    <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
+                        <div class="bg-emerald-100 p-3 rounded-lg text-emerald-600"><i data-lucide="book-open" class="w-7 h-7"></i></div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-800">Rangkuman Materi</h2>
+                    </div>
+                    <div class="space-y-8">
+                        <section>
+                            <h3 class="text-lg md:text-xl font-bold text-emerald-700 mb-4 flex items-center gap-2"><i data-lucide="settings" class="w-5 h-5"></i> Mengapa Digitalisasi?</h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-red-50 p-4 md:p-5 rounded-xl border border-red-100">
+                                    <h4 class="font-bold text-red-800 mb-2">Tantangan Saat Ini</h4>
+                                    <ul class="list-disc pl-5 text-red-700 text-sm md:text-base space-y-1">
+                                        <li>Tren hasil PISA menurun (literasi & numerasi).</li>
+                                        <li>Akses & infrastruktur TIK antar daerah timpang.</li>
+                                        <li>Daya saing SDM global masih rendah.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-emerald-50 p-4 md:p-5 rounded-xl border border-emerald-100">
+                                    <h4 class="font-bold text-emerald-800 mb-2">Kebijakan & Solusi</h4>
+                                    <ul class="list-disc pl-5 text-emerald-700 text-sm md:text-base space-y-1">
+                                        <li>Inpres No. 7/2025: Percepatan digitalisasi.</li>
+                                        <li>Penyediaan Papan Interaktif Digital (PID).</li>
+                                        <li>Visi Indonesia Emas 2045: SDM Unggul & melek IT.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+                        <section>
+                            <h3 class="text-lg md:text-xl font-bold text-emerald-700 mb-4 flex items-center gap-2"><i data-lucide="monitor" class="w-5 h-5"></i> 3 Pilar Ekosistem Digital</h3>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="bg-white border-2 border-slate-100 p-5 rounded-xl text-center hover:border-emerald-400 transition-colors shadow-sm">
+                                    <i data-lucide="cpu" class="w-8 h-8 mx-auto mb-3 text-emerald-500"></i>
+                                    <h4 class="font-bold text-slate-800">Technology</h4>
+                                    <p class="text-sm text-slate-500 mt-2">Perangkat keras, lunak, jaringan, dan konten digital.</p>
+                                </div>
+                                <div class="bg-white border-2 border-slate-100 p-5 rounded-xl text-center hover:border-emerald-400 transition-colors shadow-sm">
+                                    <i data-lucide="layout" class="w-8 h-8 mx-auto mb-3 text-emerald-500"></i>
+                                    <h4 class="font-bold text-slate-800">Environment</h4>
+                                    <p class="text-sm text-slate-500 mt-2">Ruang belajar yang fleksibel dan mendukung integrasi.</p>
+                                </div>
+                                <div class="bg-white border-2 border-slate-100 p-5 rounded-xl text-center hover:border-emerald-400 transition-colors shadow-sm">
+                                    <i data-lucide="refresh-cw" class="w-8 h-8 mx-auto mb-3 text-emerald-500"></i>
+                                    <h4 class="font-bold text-slate-800">Process</h4>
+                                    <p class="text-sm text-slate-500 mt-2">Metode interaktif, kolaboratif, berpusat pada siswa.</p>
+                                </div>
+                            </div>
+                        </section>
+                        <section>
+                            <h3 class="text-lg md:text-xl font-bold text-emerald-700 mb-4 flex items-center gap-2"><i data-lucide="users" class="w-5 h-5"></i> Kolaborasi Semua Pihak</h3>
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                                <ul class="space-y-4">
+                                    <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i><p class="text-sm md:text-base text-slate-700"><strong>Kepala Sekolah:</strong> Menetapkan SK, SOP digitalisasi, alokasi dana BOS, dan menjadi role model.</p></li>
+                                    <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i><p class="text-sm md:text-base text-slate-700"><strong>Guru:</strong> Mengajar dengan slide/kuis interaktif, membuat konten kontekstual, membimbing etika siswa.</p></li>
+                                    <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i><p class="text-sm md:text-base text-slate-700"><strong>Tenaga Kependidikan:</strong> Mengelola absensi digital, menjaga perangkat dan kestabilan jaringan.</p></li>
+                                    <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i><p class="text-sm md:text-base text-slate-700"><strong>Orang Tua:</strong> Mengawasi <em>screen time</em> anak, mendukung internet sehat di rumah.</p></li>
+                                </ul>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- CONTENT 3: AKTIVITAS -->
+                <div id="content-aktivitas" class="content-section hidden animate-fadeIn">
+                    <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
+                        <div class="bg-emerald-100 p-3 rounded-lg text-emerald-600"><i data-lucide="users" class="w-7 h-7"></i></div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-800">Aktivitas Kolaboratif: Level Kelas</h2>
+                    </div>
+                    <div class="bg-emerald-600 text-white p-5 md:p-6 rounded-2xl shadow-lg mb-8 relative overflow-hidden">
+                        <div class="relative z-10">
+                            <h3 class="text-xl md:text-2xl font-bold mb-2">Misi: Merancang "Quick Win" Kelas</h3>
+                            <p class="text-emerald-100 text-sm md:text-base">Bekerjalah dalam kelompok (4-5 Guru). Diskusikan strategi integrasi digital tahap awal, lalu ketik langsung hasil diskusi kelompok Anda pada kolom di bawah ini.</p>
+                        </div>
+                        <div class="absolute top-0 right-0 -mr-8 -mt-8 opacity-20"><i data-lucide="target" class="w-32 h-32"></i></div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="mb-4">
+                            <label class="block text-slate-700 font-bold mb-2 text-sm md:text-base">Nama / Anggota Kelompok Guru:</label>
+                            <input type="text" id="akt-nama" placeholder="Misal: Kelompok Guru Kelas Tinggi (Budi, Siti, Andi)" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all text-sm md:text-base">
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 items-start">
+                            <div class="bg-amber-100 text-amber-700 p-3 rounded-full font-bold w-10 h-10 md:w-12 md:h-12 flex items-center justify-center shrink-0">1</div>
+                            <div class="w-full">
+                                <h4 class="text-base md:text-lg font-bold text-slate-800">Pemetaan Potensi Perangkat Kelas</h4>
+                                <p class="text-slate-500 text-xs md:text-sm mb-2">Identifikasi perangkat keras (proyektor, laptop, gawai siswa) yang bisa digunakan di kelas.</p>
+                                <textarea id="akt-1" rows="3" placeholder="Contoh: Ada 1 Proyektor portabel, siswa diperbolehkan membawa HP 1 minggu sekali." class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 items-start">
+                            <div class="bg-amber-100 text-amber-700 p-3 rounded-full font-bold w-10 h-10 md:w-12 md:h-12 flex items-center justify-center shrink-0">2</div>
+                            <div class="w-full">
+                                <h4 class="text-base md:text-lg font-bold text-slate-800">Pilih Sasaran Mata Pelajaran</h4>
+                                <p class="text-slate-500 text-xs md:text-sm mb-2">Pilih 1 topik spesifik untuk dijadikan proyek percontohan minggu ini.</p>
+                                <input type="text" id="akt-2" placeholder="Contoh: IPAS Kelas 4 Bab 2 tentang Wujud Zat." class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-sm md:text-base">
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 items-start">
+                            <div class="bg-amber-100 text-amber-700 p-3 rounded-full font-bold w-10 h-10 md:w-12 md:h-12 flex items-center justify-center shrink-0">3</div>
+                            <div class="w-full">
+                                <h4 class="text-base md:text-lg font-bold text-slate-800">Rancang Konten & Skenario</h4>
+                                <p class="text-slate-500 text-xs md:text-sm mb-2">Tentukan aplikasi/platform apa yang dipakai, dan bagaimana interaksinya?</p>
+                                <textarea id="akt-3" rows="4" placeholder="Contoh: Guru menampilkan video YouTube, lalu kuis formatif via Wordwall yang dimainkan bergiliran." class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 items-start pb-4">
+                            <div class="bg-amber-100 text-amber-700 p-3 rounded-full font-bold w-10 h-10 md:w-12 md:h-12 flex items-center justify-center shrink-0">4</div>
+                            <div class="w-full flex flex-col sm:flex-row justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-200 gap-4">
+                                <div class="text-center sm:text-left">
+                                    <h4 class="text-base md:text-lg font-bold text-slate-800">Simpan & Presentasikan</h4>
+                                </div>
+                                <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+                                    <span id="akt-saved" class="hidden text-emerald-600 font-medium flex items-center gap-1 text-sm"><i data-lucide="check-circle" class="w-4 h-4"></i> Tersimpan</span>
+                                    <button onclick="handleSaveForm('Aktivitas Kelas')" id="btn-akt-save" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-6 rounded-xl transition-colors flex items-center justify-center gap-2">
+                                        <i data-lucide="save" class="w-5 h-5"></i> <span id="text-akt-save">Simpan Diskusi</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTENT 4: PROYEK -->
+                <div id="content-proyek" class="content-section hidden animate-fadeIn">
+                    <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
+                        <div class="bg-blue-100 p-3 rounded-lg text-blue-600"><i data-lucide="building" class="w-7 h-7"></i></div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-800">Proyek Ekosistem Sekolah</h2>
+                    </div>
+                    <div class="bg-blue-600 text-white p-5 md:p-6 rounded-2xl shadow-lg mb-8 relative overflow-hidden">
+                        <div class="relative z-10">
+                            <h3 class="text-xl md:text-2xl font-bold mb-2">Misi: Rencana Strategis (Renstra) Institusi</h3>
+                            <p class="text-blue-100 text-sm md:text-base">Bekerjalah bersama pimpinan sekolah. Isi lembar kerja di bawah ini untuk merumuskan pondasi transformasi digital di sekolah Anda.</p>
+                        </div>
+                        <div class="absolute top-0 right-0 -mr-8 -mt-8 opacity-20"><i data-lucide="file-text" class="w-32 h-32"></i></div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="mb-4">
+                            <label class="block text-slate-700 font-bold mb-2 text-sm md:text-base">Nama Institusi Pendidikan:</label>
+                            <input type="text" id="pro-sekolah" placeholder="Misal: SDN 001 Balikpapan" class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 bg-blue-50/50 outline-none text-sm md:text-base">
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 items-start">
+                            <div class="bg-slate-200 text-slate-700 p-3 rounded-full font-bold w-10 h-10 md:w-12 md:h-12 flex items-center justify-center shrink-0">1</div>
+                            <div class="w-full">
+                                <h4 class="text-base md:text-lg font-bold text-slate-800">Internalisasi Kebijakan & Tim Digitalisasi</h4>
+                                <p class="text-slate-500 text-xs md:text-sm mb-2">Siapa saja yang akan dilibatkan dalam SK Tim Digitalisasi Sekolah dan SOP utamanya?</p>
+                                <textarea id="pro-1" rows="3" placeholder="Contoh: Penanggung jawab: Kepsek, Ketua Tim: Guru Kelas 5. SOP: Aturan Peminjaman Proyektor & ChromeBook." class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 items-start">
+                            <div class="bg-slate-200 text-slate-700 p-3 rounded-full font-bold w-10 h-10 md:w-12 md:h-12 flex items-center justify-center shrink-0">2</div>
+                            <div class="w-full">
+                                <h4 class="text-base md:text-lg font-bold text-slate-800">Pemetaan Aset & Anggaran (BOS)</h4>
+                                <p class="text-slate-500 text-xs md:text-sm mb-2">Alat apa yang akan dialokasikan melalui dana sekolah/BOS?</p>
+                                <textarea id="pro-2" rows="3" placeholder="Contoh: Rencana BOS: Langganan internet stabil & pengadaan 1 Smart TV." class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 items-start">
+                            <div class="bg-slate-200 text-slate-700 p-3 rounded-full font-bold w-10 h-10 md:w-12 md:h-12 flex items-center justify-center shrink-0">3</div>
+                            <div class="w-full">
+                                <h4 class="text-base md:text-lg font-bold text-slate-800">Rencana Penguatan SDM (Kombel)</h4>
+                                <p class="text-slate-500 text-xs md:text-sm mb-2">Kapan dan materi apa yang dilatihkan (In-House Training/Kombel)?</p>
+                                <textarea id="pro-3" rows="3" placeholder="Contoh: Kombel tiap hari Sabtu. Topik bulan ini: 'Cara Membuat Game Edukasi di Wordwall'." class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 items-start">
+                            <div class="bg-slate-200 text-slate-700 p-3 rounded-full font-bold w-10 h-10 md:w-12 md:h-12 flex items-center justify-center shrink-0">4</div>
+                            <div class="w-full">
+                                <h4 class="text-base md:text-lg font-bold text-slate-800">Target Evaluasi Semester</h4>
+                                <p class="text-slate-500 text-xs md:text-sm mb-2">Apa bukti keberhasilan transformasi digital sekolah Anda?</p>
+                                <input type="text" id="pro-4" placeholder="Contoh: Minimal 70% guru sudah mengajar menggunakan media interaktif." class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm md:text-base">
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 items-start pb-4">
+                            <div class="bg-slate-200 text-slate-700 p-3 rounded-full font-bold w-10 h-10 md:w-12 md:h-12 flex items-center justify-center shrink-0">5</div>
+                            <div class="w-full flex flex-col sm:flex-row justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-200 gap-4">
+                                <div class="text-center sm:text-left">
+                                    <h4 class="text-base md:text-lg font-bold text-slate-800">Simpan Blue-Print Sekolah</h4>
+                                </div>
+                                <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+                                    <span id="pro-saved" class="hidden text-blue-600 font-medium flex items-center gap-1 text-sm"><i data-lucide="check-circle" class="w-4 h-4"></i> Tersimpan</span>
+                                    <button onclick="handleSaveForm('Proyek Sekolah')" id="btn-pro-save" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-xl transition-colors flex items-center justify-center gap-2">
+                                        <i data-lucide="save" class="w-5 h-5"></i> <span id="text-pro-save">Simpan Renstra</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTENT 5: PRAKTIK -->
+                <div id="content-praktik" class="content-section hidden animate-fadeIn">
+                    <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
+                        <div class="bg-emerald-100 p-3 rounded-lg text-emerald-600"><i data-lucide="monitor-play" class="w-7 h-7"></i></div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-800">Praktik Mandiri</h2>
+                    </div>
+                    <p class="text-slate-600 mb-6 text-base md:text-lg">Mari mencoba membuat konten digital sederhana. Kita akan berlatih membuat 1 kuis interaktif yang dapat langsung dipraktikkan di kelas esok hari!</p>
+                    <div class="bg-white border-2 border-emerald-100 rounded-2xl overflow-hidden shadow-sm">
+                        <div class="bg-emerald-50 px-4 md:px-6 py-4 border-b border-emerald-100 flex items-center justify-between">
+                            <h3 class="font-bold text-emerald-800 text-base md:text-lg flex items-center gap-2"><i data-lucide="wrench" class="w-5 h-5"></i> Panduan Buat Kuis</h3>
+                            <span class="bg-emerald-200 text-emerald-800 text-xs px-2 py-1 rounded font-bold ml-2">Waktu: 20 Menit</span>
+                        </div>
+                        <div class="p-4 md:p-6 space-y-6">
+                            <div class="relative pl-6 md:pl-8 border-l-2 border-emerald-200 space-y-8 ml-2">
+                                <div class="relative">
+                                    <div class="absolute -left-[35px] md:-left-[41px] bg-white border-2 border-emerald-500 text-emerald-600 font-bold rounded-full w-7 h-7 md:w-8 md:h-8 flex items-center justify-center">1</div>
+                                    <h4 class="font-bold text-slate-800 text-base md:text-lg">Buka Platform Pilihan</h4>
+                                    <p class="text-slate-600 mt-1 text-sm md:text-base">Buka browser, pilih platform: <strong>Quizizz.com</strong>, <strong>Wordwall.net</strong>, atau <strong>Kahoot.it</strong>. Login menggunakan akun Belajar.id.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute -left-[35px] md:-left-[41px] bg-white border-2 border-emerald-500 text-emerald-600 font-bold rounded-full w-7 h-7 md:w-8 md:h-8 flex items-center justify-center">2</div>
+                                    <h4 class="font-bold text-slate-800 text-base md:text-lg">Buat Materi Terkait</h4>
+                                    <p class="text-slate-600 mt-1 text-sm md:text-base">Klik "Create" / "Buat Baru". Masukkan 3-5 pertanyaan terkait materi pelajaran minggu ini.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute -left-[35px] md:-left-[41px] bg-white border-2 border-emerald-500 text-emerald-600 font-bold rounded-full w-7 h-7 md:w-8 md:h-8 flex items-center justify-center">3</div>
+                                    <h4 class="font-bold text-slate-800 text-base md:text-lg">Tambahkan Multimedia</h4>
+                                    <p class="text-slate-600 mt-1 text-sm md:text-base">Tambahkan 1 gambar ilustrasi pada soal yang Anda buat agar lebih menarik.</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute -left-[35px] md:-left-[41px] bg-emerald-500 border-2 border-emerald-500 text-white font-bold rounded-full w-7 h-7 md:w-8 md:h-8 flex items-center justify-center"><i data-lucide="check" class="w-4 h-4"></i></div>
+                                    <h4 class="font-bold text-emerald-700 text-base md:text-lg">Uji Coba & Bagikan</h4>
+                                    <p class="text-slate-600 mt-1 text-sm md:text-base">Simpan (Save), salin tautan (Copy Link), dan coba mainkan bersama teman sebelah Anda (Peer Testing).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTENT 6: EVALUASI KUIS -->
+                <div id="content-evaluasi" class="content-section hidden animate-fadeIn relative">
+                    <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
+                        <div class="bg-emerald-100 p-3 rounded-lg text-emerald-600"><i data-lucide="clipboard-check" class="w-7 h-7"></i></div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-800">Evaluasi Pemahaman (20 Soal)</h2>
+                    </div>
+
+                    <!-- Kuis Active Area -->
+                    <div id="quiz-area" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 md:p-8">
+                        <div class="mb-6">
+                            <div class="flex justify-between text-xs md:text-sm font-bold text-slate-500 mb-2">
+                                <span id="quiz-progress-text">Pertanyaan 1 dari 20</span>
+                                <span class="text-emerald-600" id="quiz-score-text">Skor Sementara: 0</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2 md:h-2.5">
+                                <div id="quiz-progress-bar" class="bg-emerald-500 h-2 md:h-2.5 rounded-full transition-all duration-300" style="width: 5%"></div>
+                            </div>
+                        </div>
+                        <h3 id="quiz-question" class="text-lg md:text-xl font-semibold text-slate-800 mb-6 leading-relaxed">Pertanyaan Memuat...</h3>
+                        <div id="quiz-options" class="space-y-3 mb-8">
+                            <!-- Options Injected by JS -->
+                        </div>
+                        <div id="quiz-explanation-area" class="hidden bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-xl animate-fadeIn">
+                            <p class="text-blue-900 text-sm md:text-base mb-4"><strong>Penjelasan:</strong> <span id="quiz-explanation"></span></p>
+                            <button onclick="nextQuestion()" id="btn-next-question" class="w-full md:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm md:text-base">
+                                Pertanyaan Berikutnya <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kuis Result Area -->
+                    <div id="quiz-result-area" class="hidden text-center py-10 md:py-16 px-4 bg-white border border-slate-200 rounded-2xl shadow-sm animate-fadeIn">
+                        <div class="flex justify-center mb-6">
+                            <i data-lucide="award" id="result-icon" class="w-20 h-20 text-yellow-500"></i>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-slate-800 mb-2">Evaluasi Selesai!</h3>
+                        <p class="text-lg md:text-xl text-slate-600 mb-6">Skor Akhir Anda:</p>
+                        <div id="result-score" class="text-5xl md:text-6xl font-black mb-8 text-green-600">100</div>
+                        <p id="result-message" class="text-base md:text-lg text-slate-700 mb-8 max-w-lg mx-auto">Pesan motivasi...</p>
+                        <button onclick="restartQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-xl transition-colors flex items-center justify-center gap-2 mx-auto">
+                            <i data-lucide="refresh-cw" class="w-5 h-5"></i> Coba Ulang Evaluasi
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Script Logika Aplikasi -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // State Global
+        let userData = { nama: '', sekolah: '' };
+        let currentTab = 'tujuan';
+
+        // Script URL Google Apps Script Anda (OPSIONAL - Jika ingin terkoneksi Google Sheet)
+        // Ganti dengan URL /exec Anda dari Google Script. 
+        // Biarkan kosong jika hanya ingin mode demo (menyimpan secara lokal/visual saja).
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyF2_WluUWsqaZnktC80NRpp4EleONeeZF9tYLOBW6dyZbt80IltOkyzXySN3VTDuwaZA/exec'; 
+
+        // Fungsi Mulai
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const inputNama = document.getElementById('input-nama').value;
+            const inputSekolah = document.getElementById('input-sekolah').value;
+            
+            if(!inputNama || !inputSekolah) {
+                document.getElementById('login-error').classList.remove('hidden');
+                return;
+            }
+            
+            userData = { nama: inputNama, sekolah: inputSekolah };
+            
+            // Set Text di UI
+            document.getElementById('display-nama').textContent = 'Halo, ' + userData.nama;
+            document.getElementById('display-sekolah').textContent = userData.sekolah;
+            document.getElementById('pro-sekolah').value = userData.sekolah;
+            document.getElementById('pesan-sidebar').textContent = `"Ayo semangat eksplorasi materinya, ${userData.nama.split(',')[0]}! Teknologi Bersahabat, Anak SD Hebat!"`;
+
+            // Transisi Screen
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.remove('hidden');
+            
+            switchTab('tujuan');
+            window.scrollTo(0, 0);
+        });
+
+        // Fungsi Kembali ke Home
+        function goHome() {
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+        }
+
+        // Fungsi Ganti Tab (Navigasi)
+        const tabs = ['tujuan', 'materi', 'aktivitas', 'proyek', 'praktik', 'evaluasi'];
+        function switchTab(targetId) {
+            currentTab = targetId;
+            tabs.forEach(tab => {
+                // Sembunyikan konten
+                document.getElementById(`content-${tab}`).classList.add('hidden');
+                // Reset styling tombol navigasi
+                const btn = document.getElementById(`btn-${tab}`);
+                btn.className = "nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-200 text-left bg-white text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200";
+                btn.querySelector('.nav-icon').classList.remove('text-emerald-100');
+                btn.querySelector('.nav-icon').classList.add('text-slate-400');
+                const chevron = btn.querySelector('.lucide-chevron-right');
+                if(chevron) chevron.classList.add('hidden');
+            });
+
+            // Tampilkan konten aktif
+            document.getElementById(`content-${targetId}`).classList.remove('hidden');
+            // Aktifkan styling tombol navigasi
+            const activeBtn = document.getElementById(`btn-${targetId}`);
+            activeBtn.className = "nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-200 text-left bg-emerald-600 text-white shadow-lg shadow-emerald-200 transform scale-105";
+            activeBtn.querySelector('.nav-icon').classList.remove('text-slate-400');
+            activeBtn.querySelector('.nav-icon').classList.add('text-emerald-100');
+            const activeChevron = activeBtn.querySelector('.lucide-chevron-right');
+            if(activeChevron) activeChevron.classList.remove('hidden');
+
+            // Render kuis jika tab evaluasi
+            if(targetId === 'evaluasi' && quizState.currentQ === 0 && quizState.score === 0) {
+                renderQuiz();
+            }
+        }
+
+        // --- FUNGSI FORM SPREADSHEET (MOCK/FETCH) ---
+        async function handleSaveForm(jenisForm) {
+            const isAktivitas = jenisForm === 'Aktivitas Kelas';
+            const prefix = isAktivitas ? 'akt' : 'pro';
+            
+            const btn = document.getElementById(`btn-${prefix}-save`);
+            const textSpan = document.getElementById(`text-${prefix}-save`);
+            const icon = btn.querySelector('.lucide');
+            const savedMsg = document.getElementById(`${prefix}-saved`);
+            
+            // Ambil Data Form dengan akurat
+            let isian1, isian2, isian3, isian4;
+            if (jenisForm === 'Aktivitas Kelas') {
+                isian1 = document.getElementById('akt-nama').value;
+                isian2 = document.getElementById('akt-1').value;
+                isian3 = document.getElementById('akt-2').value;
+                isian4 = document.getElementById('akt-3').value;
+            } else {
+                isian1 = document.getElementById('pro-1').value;
+                isian2 = document.getElementById('pro-2').value;
+                isian3 = document.getElementById('pro-3').value;
+                isian4 = document.getElementById('pro-4').value;
+            }
+
+            // Loading UI State
+            btn.disabled = true;
+            btn.classList.add('bg-slate-400', 'cursor-not-allowed');
+            btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700', 'bg-blue-600', 'hover:bg-blue-700');
+            textSpan.textContent = "Menyimpan...";
+
+            try {
+                if(APPS_SCRIPT_URL) {
+                    await fetch(APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            jenis_form: jenisForm,
+                            nama_pengguna: userData.nama,
+                            asal_sekolah: userData.sekolah,
+                            isian_1: isian1,
+                            isian_2: isian2,
+                            isian_3: isian3,
+                            isian_4: isian4
+                        })
+                    });
+                } else {
+                    // Mock Delay (Simulasi) jika URL tidak diset
+                    await new Promise(r => setTimeout(r, 1000));
+                }
+
+                // Sukses UI State
+                savedMsg.classList.remove('hidden');
+                setTimeout(() => { savedMsg.classList.add('hidden'); }, 3000);
+            } catch (err) {
+                console.error("Error saving: ", err);
+                alert("Gagal menyimpan data. Periksa koneksi internet Anda.");
+            } finally {
+                // Restore UI State
+                btn.disabled = false;
+                btn.classList.remove('bg-slate-400', 'cursor-not-allowed');
+                btn.classList.add(isAktivitas ? 'bg-emerald-600' : 'bg-blue-600', isAktivitas ? 'hover:bg-emerald-700' : 'hover:bg-blue-700');
+                textSpan.textContent = isAktivitas ? "Simpan Diskusi" : "Simpan Renstra";
+            }
+        }
+
+        // --- FUNGSI SIMPAN EVALUASI ---
+        async function saveEvaluasi(finalScore) {
+            if(!APPS_SCRIPT_URL) return; // Hanya jalan jika APPS_SCRIPT_URL sudah diisi
+            try {
+                await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        jenis_form: 'Evaluasi Interaktif',
+                        nama_pengguna: userData.nama,
+                        asal_sekolah: userData.sekolah,
+                        isian_1: "Skor Kuis: " + finalScore,
+                        isian_2: "Selesai Evaluasi",
+                        isian_3: "-",
+                        isian_4: "-"
+                    })
+                });
+                console.log("Skor Evaluasi berhasil disimpan di Spreadsheet.");
+            } catch (err) {
+                console.error("Gagal menyimpan skor evaluasi:", err);
+            }
+        }
+
+        // --- DATA & LOGIKA KUIS ---
+        const questions = [
+            { q: "Menurut Visi Indonesia Emas 2045, apa salah satu tujuan utama pembangunan nasional yang terkait erat dengan pendidikan?", options: ["Membangun infrastruktur jalan", "Membangun SDM unggul & penguasaan IPTEK", "Menghapus ujian nasional", "Mengganti buku cetak dengan tablet"], correct: 1, explanation: "Visi Indonesia Emas 2045 menekankan pentingnya SDM unggul serta penguasaan IPTEK." },
+            { q: "Berdasarkan pemaparan, Inpres Nomor 7 Tahun 2025 secara khusus diterbitkan untuk mendorong...", options: ["Sertifikasi pendidik portofolio", "Percepatan pelaksanaan digitalisasi pembelajaran", "Penambahan jam mata pelajaran", "Penghapusan Dana BOS Reguler"], correct: 1, explanation: "Inpres No. 7 Tahun 2025 merupakan instruksi langsung Presiden untuk percepatan pelaksanaan digitalisasi." },
+            { q: "Fokus utama dari Perpres No. 46 Tahun 2025 (30 April 2025) adalah...", options: ["Pengurangan jam kerja guru", "Pemberian bantuan kuota gratis", "Mekanisme penunjukan langsung pengadaan digitalisasi", "Perubahan kurikulum TIK"], correct: 2, explanation: "Perpres ini mengatur percepatan pengadaan digitalisasi di sekolah melalui mekanisme penunjukan langsung." },
+            { q: "Pada Puncak Hari Guru Nasional 2 Mei 2025, perangkat keras apa yang dijanjikan pemerintah untuk seluruh sekolah?", options: ["Laptop untuk setiap anak", "Papan Interaktif Digital (PID)", "Kacamata Virtual Reality", "Proyektor mini"], correct: 1, explanation: "Pemerintah menjanjikan Papan Interaktif Digital (PID) di seluruh sekolah." },
+            { q: "Dalam Dokumen RPJMN 2025-2029, digitalisasi masuk ke dalam program prioritas pemerintah yang berjumlah...", options: ["10 Program", "15 Program", "17 Program", "21 Program"], correct: 2, explanation: "Masuk ke dalam 17 Program Prioritas pemerintah (pendidikan, sains, teknologi & digitalisasi)." },
+            { q: "Rapat Koordinasi Pelaksanaan Quick Win Bidang Matematika berfokus pada tujuan...", options: ["Meningkatkan kemampuan numerasi siswa melalui teknologi", "Membuat siswa ahli coding", "Mengurangi beban tas sekolah", "Meniadakan hitung manual"], correct: 0, explanation: "Tujuannya untuk meningkatkan kemampuan numerasi (matematika) dasar siswa." },
+            { q: "Tantangan infrastruktur apa yang sering ditemukan dari hasil FGD (Diskusi Kelompok Terpumpun)?", options: ["Siswa menolak internet", "Listrik & jaringan internet belum stabil", "Aplikasi tidak bisa diunduh", "Tidak ada buku pedoman operasional"], correct: 1, explanation: "Tantangan utamanya adalah ketersediaan dan kestabilan aliran listrik serta internet." },
+            { q: "Saat ini, teknologi digital lebih dominan digunakan pada tingkat...", options: ["Kelas Rendah (1-3 SD)", "Kelas Tinggi (4-6 SD)", "Pendidikan Anak Usia Dini (PAUD)", "Taman Kanak-Kanak"], correct: 1, explanation: "Teknologi seringkali lebih dimanfaatkan secara intensif di kelas tinggi." },
+            { q: "Untuk mengatasi kesenjangan adopsi teknologi antar generasi guru, solusi paling tepat adalah...", options: ["Memaksa guru menggunakan teknologi", "Hanya guru muda yang diberi fasilitas", "Mengadakan pelatihan internal (peer teaching) & kolaborasi", "Menyerahkan ke tenaga administrasi"], correct: 2, explanation: "Kolaborasi antargenerasi melalui peer teaching sangat efektif." },
+            { q: "Apa 3 pilar utama dalam membangun Ekosistem Pembelajaran Digital?", options: ["Hardware, Software, Brainware", "Technology, Environment, Process", "Guru, Siswa, Orang Tua", "Internet, Proyektor, Komputer"], correct: 1, explanation: "3 pilar utamanya adalah Technology, Environment, dan Process." },
+            { q: "Pilar 'Environment' dalam ekosistem digital merujuk pada...", options: ["Penanaman pohon di sekolah", "Ruang belajar yang fleksibel & mendukung integrasi teknologi", "Masyarakat peduli pendidikan", "Kebersihan perangkat dari debu"], correct: 1, explanation: "Environment adalah tata ruang fisik/atmosfer kelas yang mendukung penggunaan TIK." },
+            { q: "Elemen 'Smart Content' ditekankan pada pembuatan materi yang...", options: ["Penuh teks panjang", "Menarik, interaktif, dan berkonteks keseharian", "Hanya soal ujian", "Murni buku paket"], correct: 1, explanation: "Smart Content menggunakan multimedia menarik yang relevan dengan siswa." },
+            { q: "Sistem asesmen digital yang memantau progres siswa secara real-time disebut...", options: ["Smart Book", "Smart Surrounding", "Smart Interaction", "Smart Evaluation"], correct: 3, explanation: "Smart Evaluation adalah evaluasi adaptif dan memberi feedback seketika." },
+            { q: "Peran utama Kepala Sekolah dalam langkah awal transformasi digital adalah...", options: ["Mengajar semua kelas", "Memperbaiki jaringan", "Menetapkan SK, SOP, & alokasi dana BOS", "Membuat video TikTok sekolah"], correct: 2, explanation: "Kepala Sekolah bertugas meletakkan dasar hukum (SK/SOP) dan anggaran program." },
+            { q: "Peran krusial dari Orang Tua / Komite sekolah di rumah adalah...", options: ["Menginput nilai rapor siswa", "Mengawasi screen time anak & mendukung internet sehat", "Membelikan anak laptop gaming mahal", "Menggantikan guru mengajar"], correct: 1, explanation: "Orang tua bertugas mendampingi literasi digital anak dan mengawasi screen time." },
+            { q: "Pengelolaan absensi digital dan pemeliharaan perangkat adalah tugas dari...", options: ["Siswa", "Guru", "Tenaga Kependidikan / Operator", "Pengawas"], correct: 2, explanation: "Dukungan administratif dan teknis infrastruktur adalah peran tenaga kependidikan." },
+            { q: "Untuk adaptasi awal, target 'Quick Win' implementasi di kelas yang direkomendasikan adalah...", options: ["Aplikasi digital tiap jam pelajaran", "Perangkat digital minimal 1 mata pelajaran/kelas per minggu", "Anak membuat program coding", "Hanya dipakai saat Ujian Nasional"], correct: 1, explanation: "Memulai bertahap (1x seminggu per kelas) jauh lebih efektif untuk membangun pembiasaan." },
+            { q: "Pengisian 'instrumen self-assessment kesiapan digital' masuk ke dalam tahapan...", options: ["Internalisasi Kebijakan", "Pemetaan Perangkat & Potensi", "Implementasi Mengajar", "Rapat Komite"], correct: 1, explanation: "Ini merupakan tahapan pemetaan aset (perangkat) dan kesiapan SDM di awal program." },
+            { q: "Aksi 'belajar aktif dan menggunakan perangkat secara etis' merupakan porsi tanggung jawab...", options: ["Guru Muda", "Siswa", "Kepala Sekolah", "Dinas Pendidikan"], correct: 1, explanation: "Siswa sebagai subjek didik harus dilatih berperilaku aktif namun tetap menjunjung etika digital." },
+            { q: "Tujuan akhir digitalisasi pembelajaran di SD bukanlah sekadar agar terlihat canggih, melainkan...", options: ["Agar anggaran sekolah habis", "Menggantikan peran tatap muka guru selamanya", "Menciptakan pengalaman belajar yang bermakna & berpusat pada siswa", "Mengadakan pameran IT rutin"], correct: 2, explanation: "Teknologi hanyalah alat. Tujuan akhirnya adalah pengalaman belajar anak yang lebih bermakna (Student-centered learning)." }
+        ];
+
+        let quizState = { currentQ: 0, score: 0, isAnswered: false, selectedOpt: null };
+
+        function renderQuiz() {
+            const q = questions[quizState.currentQ];
+            
+            // UI Text
+            document.getElementById('quiz-progress-text').textContent = `Pertanyaan ${quizState.currentQ + 1} dari ${questions.length}`;
+            document.getElementById('quiz-score-text').textContent = `Skor Sementara: ${Math.round(quizState.score)}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((quizState.currentQ + 1) / questions.length) * 100}%`;
+            document.getElementById('quiz-question').textContent = q.q;
+
+            // Setup Options
+            const optsContainer = document.getElementById('quiz-options');
+            optsContainer.innerHTML = '';
+            
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 md:p-4 rounded-xl border-2 transition-all duration-200 text-sm md:text-base border-slate-200 hover:border-emerald-400 hover:bg-emerald-50";
+                
+                // If answered, apply styles
+                if (quizState.isAnswered) {
+                    btn.disabled = true;
+                    if (index === q.correct) {
+                        btn.className = "w-full text-left p-3.5 md:p-4 rounded-xl border-2 transition-all duration-200 text-sm md:text-base border-green-500 bg-green-50 text-green-800 font-bold";
+                    } else if (index === quizState.selectedOpt) {
+                        btn.className = "w-full text-left p-3.5 md:p-4 rounded-xl border-2 transition-all duration-200 text-sm md:text-base border-red-500 bg-red-50 text-red-800";
+                    } else {
+                        btn.className = "w-full text-left p-3.5 md:p-4 rounded-xl border-2 transition-all duration-200 text-sm md:text-base border-slate-200 opacity-50";
+                    }
+                } else {
+                    btn.onclick = () => handleAnswer(index);
+                }
+
+                btn.innerHTML = `
+                    <div class="flex justify-between items-center gap-2">
+                        <span>${opt}</span>
+                        ${quizState.isAnswered && index === q.correct ? '<i data-lucide="check-circle" class="w-5 h-5 text-green-500 shrink-0"></i>' : ''}
+                    </div>
+                `;
+                optsContainer.appendChild(btn);
+            });
+
+            // Re-init lucide icons for newly injected HTML
+            lucide.createIcons();
+
+            // Explanation Area
+            const expArea = document.getElementById('quiz-explanation-area');
+            if (quizState.isAnswered) {
+                document.getElementById('quiz-explanation').textContent = q.explanation;
+                expArea.classList.remove('hidden');
+                const btnNext = document.getElementById('btn-next-question');
+                btnNext.innerHTML = quizState.currentQ === questions.length - 1 
+                    ? `Lihat Hasil Akhir <i data-lucide="chevron-right" class="w-5 h-5"></i>` 
+                    : `Pertanyaan Berikutnya <i data-lucide="chevron-right" class="w-5 h-5"></i>`;
+                lucide.createIcons();
+            } else {
+                expArea.classList.add('hidden');
+            }
+        }
+
+        function handleAnswer(index) {
+            if (quizState.isAnswered) return;
+            quizState.selectedOpt = index;
+            quizState.isAnswered = true;
+            if (index === questions[quizState.currentQ].correct) {
+                quizState.score += (100 / questions.length);
+            }
+            renderQuiz();
+        }
+
+        function nextQuestion() {
+            if (quizState.currentQ < questions.length - 1) {
+                quizState.currentQ++;
+                quizState.isAnswered = false;
+                quizState.selectedOpt = null;
+                renderQuiz();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-area').classList.add('hidden');
+            document.getElementById('quiz-result-area').classList.remove('hidden');
+            
+            const finalScore = Math.round(quizState.score);
+            document.getElementById('result-score').textContent = finalScore;
+            
+            // Simpan skor evaluasi ke Spreadsheet saat halaman hasil terbuka
+            saveEvaluasi(finalScore);
+            
+            const icon = document.getElementById('result-icon');
+            const scoreDiv = document.getElementById('result-score');
+            const msgObj = document.getElementById('result-message');
+            const namaSingkat = userData.nama ? userData.nama.split(',')[0] : 'Bapak/Ibu';
+
+            if(finalScore >= 80) {
+                icon.className = "lucide lucide-award w-20 h-20 text-yellow-500";
+                scoreDiv.className = "text-5xl md:text-6xl font-black mb-8 text-green-600";
+                msgObj.textContent = finalScore === 100 
+                    ? `Luar biasa, ${namaSingkat}! Pemahaman Anda sempurna. Anda siap memimpin digitalisasi di ${userData.sekolah}.` 
+                    : `Kerja bagus, ${namaSingkat}! Pemahaman Anda sangat baik. Mari mulai terapkan di ${userData.sekolah} perlahan-lahan.`;
+            } else {
+                icon.className = "lucide lucide-award w-20 h-20 text-slate-400";
+                scoreDiv.className = "text-5xl md:text-6xl font-black mb-8 text-amber-500";
+                msgObj.textContent = `Jangan menyerah, ${namaSingkat}! Ulas kembali rangkuman materi dan perbanyak diskusi dengan rekan sejawat di ${userData.sekolah}.`;
+            }
+            lucide.createIcons();
+        }
+
+        function restartQuiz() {
+            quizState = { currentQ: 0, score: 0, isAnswered: false, selectedOpt: null };
+            document.getElementById('quiz-area').classList.remove('hidden');
+            document.getElementById('quiz-result-area').classList.add('hidden');
+            renderQuiz();
+        }
+    </script>
+</body>
+</html>
